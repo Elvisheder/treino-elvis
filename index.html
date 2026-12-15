@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="description" content="Treino Elvis Elite - seu diário de musculação offline.">
+
+<title>Treino Elvis • Elite Fitness</title>
+<meta name="theme-color" content="#11100d">
+<meta name="description" content="Treino Elvis Premium: treinos, cargas, descanso, cardio e evolução offline.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#1d1d1d;--gold:#d6ad55;--gold2:#f0d28b;--text:#f6f3ec;--muted:#aaa69c;--line:#34312a;--green:#61c99a;--red:#e17b72}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:88px}
+header{padding:20px 18px 16px;background:radial-gradient(ellipse at 10% 0%,#332817 0,#17130d 32%,#0d0d0d 75%);border-bottom:1px solid #443821}
+.brandrow{display:flex;align-items:center;gap:12px}.logo{width:58px;height:58px;border-radius:16px;background:linear-gradient(145deg,#3b2e18,#15120c);display:grid;place-items:center;border:1px solid #806532}
+.brand{font-size:12px;letter-spacing:2.6px;color:var(--gold2);font-weight:900}.tagline{font-size:10px;letter-spacing:1.8px;color:#b7a57c;margin-top:4px}.headline{font-size:25px;font-weight:900;margin:15px 0 3px}.sub{color:var(--muted);font-size:12px}
+main{max-width:780px;margin:auto;padding:16px}.screen{display:none}.screen.active{display:block}
+.card{background:linear-gradient(145deg,#191919,#121212);border:1px solid var(--line);border-radius:18px;padding:15px;margin:0 0 13px;box-shadow:0 8px 24px #0003}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}h2{font-size:20px;margin:4px 0 13px}h3{font-size:15px;margin:0 0 5px}.gold{color:var(--gold2)}.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--gold);font-weight:800}
+.badge{font-size:10px;font-weight:850;color:#1b160c;background:linear-gradient(90deg,var(--gold),var(--gold2));padding:6px 9px;border-radius:30px}
+.btn{border:0;border-radius:12px;padding:11px 14px;background:linear-gradient(110deg,#b88d3d,#f0d28b);color:#171208;font-weight:900;cursor:pointer}.btn.secondary{background:#24221e;color:var(--gold2);border:1px solid #54462b}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.btn.small{padding:8px 10px;font-size:11px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#211e18;border:1px solid #3e3422;border-radius:14px;padding:12px}.stat strong{display:block;color:var(--gold2);font-size:22px}.stat span{font-size:10px;color:var(--muted)}
+.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 13px;scrollbar-width:none}.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#171717;color:var(--muted);padding:10px 13px;border-radius:11px;font-weight:800}.tabs button.active{background:var(--gold);color:#171208;border-color:var(--gold)}
+.exercise{padding:13px 0;border-top:1px solid var(--line)}.exercise:first-child{border-top:0}.exname{font-weight:850}.exmeta{font-size:11px;color:var(--muted);margin-top:3px}.sets{display:grid;grid-template-columns:26px 1fr 1fr 34px;gap:7px;align-items:center;margin-top:10px}.sets .head{font-size:9px;color:var(--muted);text-transform:uppercase;text-align:center}.sets input{width:100%;min-width:0;background:#0c0c0c;border:1px solid #403b30;border-radius:9px;color:white;padding:9px 4px;text-align:center;font-size:14px}.sets input:focus,.field:focus{outline:1px solid var(--gold)}.done{width:23px;height:23px;accent-color:var(--gold);justify-self:center}
+.progress{height:7px;background:#333;border-radius:20px;overflow:hidden;margin:10px 0}.progress div{height:100%;background:linear-gradient(90deg,#a77c2d,#f1d38b);width:0}
+.timerbox{text-align:center;background:radial-gradient(ellipse at top,#3a2c17,#19150e 58%,#121212);border-color:#68532d}.timer{font-size:48px;font-weight:950;color:var(--gold2);letter-spacing:1px;margin:4px}
+.field{background:#0d0d0d;color:white;border:1px solid #403b30;border-radius:10px;padding:11px;width:100%;min-width:0}.fieldlabel{font-size:11px;color:var(--muted);display:block;margin:0 0 5px}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.log{border-bottom:1px solid var(--line);padding:11px 0}.log:last-child{border:0}
+.chart{width:100%;height:210px;display:block;background:#101010;border:1px solid #302b20;border-radius:12px}
+.navbar{position:fixed;bottom:0;left:0;right:0;background:#101010f2;backdrop-filter:blur(12px);border-top:1px solid #393124;z-index:10;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}.navbar nav{display:flex;max-width:780px;margin:auto;justify-content:space-around}.navbtn{background:none;border:0;color:#918d84;font-size:10px;font-weight:800;padding:4px 8px}.navbtn b{display:block;font-size:19px;margin-bottom:3px}.navbtn.active{color:var(--gold2)}
+.hidden{display:none!important}.notice{font-size:11px;color:var(--muted);line-height:1.5}.mediaBox{background:linear-gradient(135deg,#2a2418,#111);border:1px solid #4d4028;border-radius:13px;padding:13px;margin-top:10px;display:flex;gap:12px;align-items:center}.mediaIcon{width:48px;height:48px;border-radius:12px;background:#4a381b;display:grid;place-items:center;color:var(--gold2);font-size:23px;flex-shrink:0}
+@media(min-width:620px){.headline{font-size:30px}.card{padding:18px}.exercise{padding:16px 0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brandrow">
+  <div class="logo" aria-label="Logo Treino Elvis">
+   <svg width="42" height="42" viewBox="0 0 100 100" role="img" aria-label="Silhueta musculosa">
+    <path fill="#e0bd72" d="M50 8c-9 0-15 7-15 16 0 6 3 10 7 13-9 2-17 8-20 18l-7 25c-1 5 5 8 9 4l10-18 2 25c0 5 4 8 8 5l6-13 6 13c3 4 9 1 9-4l2-26 10 18c3 5 10 1 8-4l-7-25c-3-10-11-16-20-18 4-3 7-7 7-13C65 15 59 8 50 8z"/>
+    <path fill="#21190d" d="M35 43l-11 7 8 5 9-6zm30 0l11 7-8 5-9-6zM42 57l8 6 8-6-2 18-6 7-6-7z"/>
+   </svg>
+  </div>
+  <div><div class="brand">TREINO ELVIS</div><div class="tagline">ELITE FITNESS EXPERIENCE</div></div>
+ </div>
+ <div class="headline">Disciplina gera resultado.</div><div class="sub">Seu treino, suas cargas e sua evolução em um só lugar.</div>
+</header>
+<main>
+<section id="dashboard" class="screen active">
+ <div class="row"><div><div class="eyebrow" id="dateLabel">SEU PAINEL</div><h2>Olá! Vamos treinar?</h2></div><span class="badge">PREMIUM</span></div>
+ <div class="grid3">
+  <div class="stat"><strong id="dashWeight">88 kg</strong><span>PESO ATUAL</span></div>
+  <div class="stat"><strong id="dashSessions">0</strong><span>TREINOS FEITOS</span></div>
+  <div class="stat"><strong id="dashStreak">0</strong><span>DIAS ATIVOS</span></div>
+ </div>
+ <div class="card" style="margin-top:13px"><div class="row"><div><div class="eyebrow">PRÓXIMO TREINO</div><h2 id="nextName">Segunda-feira</h2><div class="tiny" id="nextFocus">Quadríceps + Peito</div></div><span class="badge" id="nextDay">SEGUNDA</span></div><div class="progress"><div id="weekProgress"></div></div><button class="btn" style="width:100%" id="goWorkout">ABRIR MEU TREINO</button></div>
+ <div class="card"><div class="row"><h3>Minha evolução</h3><span class="eyebrow">RESUMO</span></div><canvas id="dashChart" class="chart" width="700" height="230"></canvas><p class="notice">Registre seu peso corporal para acompanhar a tendência ao longo do tempo.</p></div>
+ <div class="card"><div class="row"><h3>Atalhos</h3><span class="tiny">Acesso rápido</span></div><div class="grid2" style="margin-top:10px"><button class="btn secondary" onclick="showScreen('workout')">💪 Iniciar treino</button><button class="btn secondary" onclick="showScreen('metrics')">📏 Registrar medidas</button><button class="btn secondary" onclick="showScreen('progress')">📈 Ver evolução</button><button class="btn secondary" onclick="showScreen('history')">🗓 Histórico</button></div></div>
+</section>
+<section id="workout" class="screen">
+ <div class="row"><div><div class="eyebrow">PLANO SEMANAL</div><h2 id="dayTitle">Segunda-feira</h2></div><span class="badge" id="focus">QUADRÍCEPS + PEITO</span></div>
+ <div class="tabs" id="dayTabs"></div>
+ <div class="card"><div class="row"><div><div class="tiny">PROGRESSO DO TREINO</div><strong id="progressText">0 de 0 séries concluídas</strong></div><strong class="gold" id="progressPct">0%</strong></div><div class="progress"><div id="progressBar"></div></div></div>
+ <div id="exerciseList"></div>
+ <div class="card timerbox"><div class="eyebrow">CRONÔMETRO DE DESCANSO</div><div class="timer" id="timer">01:30</div><div class="row" style="justify-content:center;flex-wrap:wrap"><button class="btn" id="startTimer">INICIAR</button><button class="btn secondary" id="pauseTimer">PAUSAR</button><button class="btn secondary" id="resetTimer">ZERAR</button></div><div class="row" style="justify-content:center;gap:6px;margin-top:12px"><button class="btn small secondary" data-time="30">30s</button><button class="btn small secondary" data-time="45">45s</button><button class="btn small secondary" data-time="60">60s</button><button class="btn small secondary" data-time="90">90s</button><button class="btn small secondary" data-time="120">120s</button></div></div>
+ <div class="card timerbox" id="cardioTimerCard">
+  <div class="eyebrow">CRONÔMETRO DE CARDIO</div>
+  <div class="timer" id="cardioDisplay">00:00</div>
+  <div class="tiny" id="cardioModeLabel">MODO CRESCENTE • TEMPO TOTAL</div>
+  <div class="formgrid" style="margin:12px 0">
+   <label><span class="fieldlabel">Modo</span><select class="field" id="cardioMode"><option value="up">Crescente</option><option value="down">Regressivo</option></select></label>
+   <label><span class="fieldlabel">Meta (minutos, regressivo)</span><input class="field" id="cardioMinutes" type="number" min="1" max="300" value="20"></label>
+  </div>
+  <div class="row" style="justify-content:center;flex-wrap:wrap">
+   <button class="btn" id="cardioStart">INICIAR</button>
+   <button class="btn secondary" id="cardioPause">PAUSAR</button>
+   <button class="btn secondary" id="cardioReset">ZERAR</button>
+  </div>
+  <p class="notice" style="margin-top:10px">O cronômetro continua funcionando enquanto você navega pelas telas do aplicativo.</p>
+ </div>
+ <button class="btn" style="width:100%;margin-bottom:15px" id="finishWorkout">FINALIZAR TREINO</button>
+</section>
+<section id="metrics" class="screen">
+ <div class="eyebrow">ACOMPANHAMENTO FÍSICO</div><h2>Peso e medidas corporais</h2>
+ <div class="card"><h3>Registrar peso corporal</h3><div class="formgrid" style="margin-top:12px"><label><span class="fieldlabel">Peso (kg)</span><input id="bodyWeight" class="field" type="number" step=".1" placeholder="88.0"></label><label><span class="fieldlabel">Data</span><input id="weightDate" class="field" type="date"></label></div><button class="btn" id="saveWeight" style="width:100%;margin-top:12px">SALVAR PESO</button></div>
+ <div class="card"><h3>Registrar medidas (cm)</h3><div class="formgrid" style="margin-top:12px">
+  <label><span class="fieldlabel">Peito</span><input class="field measure" id="mChest" type="number" step=".1" placeholder="Ex.: 102"></label>
+  <label><span class="fieldlabel">Cintura</span><input class="field measure" id="mWaist" type="number" step=".1" placeholder="Ex.: 90"></label>
+  <label><span class="fieldlabel">Braço</span><input class="field measure" id="mArm" type="number" step=".1" placeholder="Ex.: 38"></label>
+  <label><span class="fieldlabel">Coxa</span><input class="field measure" id="mThigh" type="number" step=".1" placeholder="Ex.: 58"></label>
+  <label><span class="fieldlabel">Panturrilha</span><input class="field measure" id="mCalf" type="number" step=".1" placeholder="Ex.: 38"></label>
+  <label><span class="fieldlabel">Data</span><input class="field" id="measureDate" type="date"></label>
+ </div><button class="btn" id="saveMeasures" style="width:100%;margin-top:12px">SALVAR MEDIDAS</button></div>
+ <div class="card"><h3>Últimas medidas</h3><div id="measureHistory" class="notice">Nenhuma medida registrada.</div></div>
+</section>
+<section id="progress" class="screen">
+ <div class="eyebrow">DADOS E DESEMPENHO</div><h2>Minha evolução</h2>
+ <div class="card"><div class="row"><h3>Evolução do peso corporal</h3><span class="tiny">kg</span></div><canvas id="weightChart" class="chart" width="700" height="230"></canvas><div id="weightTrend" class="notice" style="margin-top:8px">Adicione registros de peso para visualizar o gráfico.</div></div>
+ <div class="card"><h3>Melhores cargas registradas</h3><div id="bestLoads" class="notice" style="margin-top:10px">Registre cargas nos exercícios para acompanhar sua evolução.</div></div>
+ <div class="card"><h3>Histórico de medidas</h3><div id="measureTrend" class="notice">Nenhuma medida registrada.</div></div>
+</section>
+<section id="history" class="screen">
+ <div class="eyebrow">CONSISTÊNCIA</div><h2>Histórico de treinos</h2>
+ <div class="grid3"><div class="stat"><strong id="totalWorkouts">0</strong><span>TREINOS</span></div><div class="stat"><strong id="totalSets">0</strong><span>SÉRIES FEITAS</span></div><div class="stat"><strong id="activeDays">0</strong><span>DIAS ATIVOS</span></div></div>
+ <div class="card" style="margin-top:13px"><div class="row"><h3>Treinos concluídos</h3><span class="eyebrow">REGISTROS</span></div><div id="historyList" style="margin-top:8px"></div></div>
+</section>
+<section id="settings" class="screen">
+ <div class="eyebrow">PREFERÊNCIAS</div><h2>Configurações e backup</h2>
+ <div class="card"><h3>Seus dados são seus</h3><p class="notice">Cargas, medidas e histórico ficam armazenados neste aparelho, no navegador. Não precisa criar conta. Para não perder seus dados ao trocar de aparelho ou limpar o navegador, faça backups regulares.</p><button class="btn" id="exportData" style="width:100%">EXPORTAR BACKUP</button><button class="btn secondary" id="importButton" style="width:100%;margin-top:8px">IMPORTAR BACKUP</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+ <div class="card"><h3>Sobre o Treino Elvis</h3><p class="notice">Plano Fullbody de segunda a sexta. Afundo e agachamento búlgaro não fazem parte da ficha. Os registros funcionam offline. Demonstrações em vídeo externas precisam de internet para carregar.</p><button class="btn ghost" id="resetData" style="width:100%">APAGAR TODOS OS REGISTROS</button></div>
+</section>
+</main>
+<div class="navbar"><nav>
+ <button class="navbtn active" data-screen="dashboard"><b>⌂</b>Início</button>
+ <button class="navbtn" data-screen="workout"><b>✦</b>Treino</button>
+ <button class="navbtn" data-screen="metrics"><b>▤</b>Medidas</button>
+ <button class="navbtn" data-screen="progress"><b>↗</b>Evolução</button>
+ <button class="navbtn" data-screen="history"><b>◷</b>Histórico</button>
+ <button class="navbtn" data-screen="settings"><b>⚙</b>Mais</button>
+</nav></div>
+<script>
+const plan=[
+{name:"Segunda-feira",short:"SEG",focus:"QUADRÍCEPS + PEITO",ex:[["Agachamento Hack",3,"8–10",90],["Cadeira extensora",3,"12–15",60],["Supino reto com barra",3,"8–10",90],["Remada baixa",3,"10–12",75],["Rosca direta",3,"10–12",60],["Panturrilha em pé",3,"12–15",60],["Abdominal na polia",2,"15",45]]},
+{name:"Terça-feira",short:"TER",focus:"POSTERIORES + BRAÇOS",ex:[["Stiff com halteres",3,"8–10",120],["Mesa flexora",3,"10–12",60],["Supino inclinado com halteres",3,"10–12",90],["Puxada frontal",3,"10–12",75],["Tríceps corda",3,"10–12",60],["Rosca martelo",3,"10–12",60],["Panturrilha sentada",3,"15–20",60]]},
+{name:"Quarta-feira",short:"QUA",focus:"PEITO + COSTAS + OMBROS",ex:[["Leg press 45°",3,"10–12",90],["Cadeira flexora",2,"12–15",60],["Supino máquina",3,"10–12",90],["Remada articulada",3,"10–12",75],["Elevação lateral",3,"12–15",60],["Tríceps francês",2,"10–12",60],["Rosca Scott",2,"10–12",60]]},
+{name:"Quinta-feira",short:"QUI",focus:"QUADRÍCEPS + POSTERIORES",ex:[["Agachamento Hack",3,"10–12",90],["Cadeira extensora",2,"12–15",60],["Mesa flexora",3,"10–12",60],["Supino inclinado máquina",3,"10–12",90],["Puxada neutra",3,"10–12",75],["Rosca direta",2,"10–12",60],["Panturrilha no leg press",3,"15–20",60]]},
+{name:"Sexta-feira",short:"SEX",focus:"PEITO + BRAÇOS",ex:[["Leg press 45°",2,"12–15",90],["Cadeira flexora",2,"12–15",60],["Supino reto com halteres",3,"10–12",90],["Crucifixo na máquina",2,"12–15",60],["Remada baixa",2,"10–12",75],["Tríceps corda",3,"10–12",60],["Rosca alternada",3,"10–12",60],["Abdominal infra",2,"15",45]]}
+];
+const $=id=>document.getElementById(id),STORE='treino_elvis_premium_v2';
+let data=JSON.parse(localStorage.getItem(STORE)||'{"sets":{},"logs":[],"weights":[],"measures":[]}'),day=0,timerSec=90,timerInt=null;
+function save(){localStorage.setItem(STORE,JSON.stringify(data))}
+function dateISO(){return new Date().toISOString().slice(0,10)}
+function setKey(d,e,s){return d+'_'+e+'_'+s}
+function showScreen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));if(id==='dashboard')renderDashboard();if(id==='history')renderHistory();if(id==='progress')renderProgress();if(id==='metrics')renderMeasures()}
+window.showScreen=showScreen;
+function renderTabs(){$('dayTabs').innerHTML=plan.map((p,i)=>`<button class="${i===day?'active':''}" data-day="${i}">${p.short}</button>`).join('');document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{day=+b.dataset.day;renderWorkout()})}
+function renderWorkout(){
+ const p=plan[day];$('dayTitle').textContent=p.name;$('focus').textContent=p.focus;renderTabs();
+ let total=0,done=0,html='';
+ p.ex.forEach((e,ei)=>{html+=`<div class="card"><div class="row"><div><div class="exname">${e[0]}</div><div class="exmeta">${e[1]} séries • ${e[2]} reps • descanso ${e[3]}s</div></div><button class="btn small secondary" data-rest="${e[3]}">DESCANSO</button></div><div class="mediaBox"><div class="mediaIcon">▶</div><div style="flex:1"><strong style="font-size:12px">Demonstração do exercício</strong><div class="notice">Vídeo de referência • requer internet</div></div><button class="btn small secondary" data-video="${encodeURIComponent(e[0])}">VER VÍDEO</button></div><div class="sets"><div></div><div class="head">Carga kg</div><div class="head">Reps</div><div class="head">OK</div>`;
+ for(let si=0;si<e[1];si++){total++;let k=setKey(day,ei,si),v=data.sets[k]||{};if(v.done)done++;html+=`<div class="tiny">S${si+1}</div><input type="number" step=".5" inputmode="decimal" placeholder="kg" data-k="${k}" data-f="load" value="${v.load??''}"><input type="number" inputmode="numeric" placeholder="${e[2]}" data-k="${k}" data-f="reps" value="${v.reps??''}"><input class="done" type="checkbox" data-k="${k}" data-f="done" ${v.done?'checked':''}>`;}
+ html+='</div></div>'});
+ $('exerciseList').innerHTML=html;$('progressText').textContent=`${done} de ${total} séries concluídas`;$('progressPct').textContent=Math.round(done/total*100)+'%';$('progressBar').style.width=(done/total*100)+'%';
+ document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('change',()=>{let k=el.dataset.k;data.sets[k]=data.sets[k]||{};data.sets[k][el.dataset.f]=el.type==='checkbox'?el.checked:el.value;save();renderWorkout()}));
+ document.querySelectorAll('[data-rest]').forEach(b=>b.onclick=()=>setTimer(+b.dataset.rest));
+ document.querySelectorAll('[data-video]').forEach(b=>b.onclick=()=>window.open('https://www.youtube.com/results?search_query='+b.dataset.video+'+execucao+correta','_blank','noopener'));
+}
+function setTimer(s){timerSec=s;showTimer()}function showTimer(){$('timer').textContent=String(Math.floor(timerSec/60)).padStart(2,'0')+':'+String(timerSec%60).padStart(2,'0')}
+$('startTimer').onclick=()=>{if(timerInt)return;timerInt=setInterval(()=>{if(timerSec>0){timerSec--;showTimer()}else{clearInterval(timerInt);timerInt=null;showTimer();if(navigator.vibrate)navigator.vibrate([250,100,250]);alert('Descanso finalizado! Próxima série.')}},1000)};
+$('pauseTimer').onclick=()=>{clearInterval(timerInt);timerInt=null};$('resetTimer').onclick=()=>{clearInterval(timerInt);timerInt=null;setTimer(90)};
+document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{clearInterval(timerInt);timerInt=null;setTimer(+b.dataset.time)});
+
+// Cronômetro de cardio independente: crescente ou regressivo.
+let cardioElapsed=0,cardioRemaining=1200,cardioInt=null;
+function cardioFormat(n){n=Math.max(0,Math.floor(n));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function cardioRender(){
+ const mode=$('cardioMode').value;
+ $('cardioDisplay').textContent=cardioFormat(mode==='up'?cardioElapsed:cardioRemaining);
+ $('cardioModeLabel').textContent=mode==='up'?'MODO CRESCENTE • TEMPO TOTAL':'MODO REGRESSIVO • TEMPO RESTANTE';
+}
+$('cardioMode').onchange=()=>{clearInterval(cardioInt);cardioInt=null;cardioElapsed=0;cardioRemaining=Math.max(60,(parseInt($('cardioMinutes').value,10)||20)*60);cardioRender()};
+$('cardioMinutes').onchange=()=>{cardioRemaining=Math.max(60,(parseInt($('cardioMinutes').value,10)||20)*60);if($('cardioMode').value==='down'){clearInterval(cardioInt);cardioInt=null}cardioRender()};
+$('cardioStart').onclick=()=>{if(cardioInt)return;if($('cardioMode').value==='down'&&cardioRemaining<=0)cardioRemaining=Math.max(60,(parseInt($('cardioMinutes').value,10)||20)*60);cardioInt=setInterval(()=>{if($('cardioMode').value==='up'){cardioElapsed++}else if(cardioRemaining>0){cardioRemaining--}else{clearInterval(cardioInt);cardioInt=null;if(navigator.vibrate)navigator.vibrate([300,150,300]);alert('Cardio concluído!');}cardioRender()},1000)};
+$('cardioPause').onclick=()=>{clearInterval(cardioInt);cardioInt=null};
+$('cardioReset').onclick=()=>{clearInterval(cardioInt);cardioInt=null;cardioElapsed=0;cardioRemaining=Math.max(60,(parseInt($('cardioMinutes').value,10)||20)*60);cardioRender()};
+cardioRender();
+$('finishWorkout').onclick=()=>{let total=0,done=0;plan[day].ex.forEach((e,ei)=>{for(let s=0;s<e[1];s++){total++;if(data.sets[setKey(day,ei,s)]?.done)done++}});if(!done){alert('Marque pelo menos uma série concluída antes de finalizar.');return}data.logs.unshift({date:new Date().toISOString(),day:plan[day].name,done,total});save();alert(`Treino registrado: ${done}/${total} séries!`);showScreen('history')};
+function drawChart(canvas,values,suffix=''){const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#383329';ctx.lineWidth=1;for(let i=1;i<=4;i++){let y=i*h/5;ctx.beginPath();ctx.moveTo(45,y);ctx.lineTo(w-15,y);ctx.stroke()}if(!values.length){ctx.fillStyle='#aaa69c';ctx.font='18px sans-serif';ctx.fillText('Sem registros suficientes',190,115);return}let vals=values.map(x=>x.v),min=Math.min(...vals)-1,max=Math.max(...vals)+1;if(max===min)max=min+1;let pts=values.map((x,i)=>({x:48+(values.length===1?0:i*(w-85)/(values.length-1)),y:h-28-((x.v-min)/(max-min))*(h-65)}));ctx.strokeStyle='#d6ad55';ctx.lineWidth=4;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();pts.forEach((p,i)=>{ctx.fillStyle='#f0d28b';ctx.beginPath();ctx.arc(p.x,p.y,6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e8e1d2';ctx.font='13px sans-serif';ctx.fillText(values[i].v+suffix,p.x-15,p.y-13);ctx.fillStyle='#aaa69c';ctx.font='11px sans-serif';ctx.fillText(values[i].label,p.x-22,h-8)})}
+function renderDashboard(){let latest=data.weights[0];$('dashWeight').textContent=latest?latest.value+' kg':'88 kg';$('dashSessions').textContent=data.logs.length;$('dashStreak').textContent=new Set(data.logs.map(x=>x.date.slice(0,10))).size;let idx=(new Date().getDay()+6)%7;if(idx>4)idx=0;$('nextName').textContent=plan[idx].name;$('nextFocus').textContent=plan[idx].focus;$('nextDay').textContent=plan[idx].short;$('weekProgress').style.width=Math.min(100,new Set(data.logs.filter(x=>new Date(x.date).getDay()>=1&&new Date(x.date).getDay()<=5).map(x=>x.date.slice(0,10))).size/5*100)+'%';drawChart($('dashChart'),data.weights.slice().reverse().slice(-7).map(x=>({v:x.value,label:x.date.slice(5,10)})),'kg')}
+$('goWorkout').onclick=()=>{let idx=(new Date().getDay()+6)%7;day=idx<5?idx:0;renderWorkout();showScreen('workout')};
+$('saveWeight').onclick=()=>{let v=parseFloat($('bodyWeight').value),d=$('weightDate').value||dateISO();if(!v||v<20||v>400){alert('Informe um peso válido.');return}data.weights.unshift({date:d,value:v});data.weights.sort((a,b)=>b.date.localeCompare(a.date));save();$('bodyWeight').value='';renderDashboard();renderProgress();alert('Peso salvo!')};
+$('saveMeasures').onclick=()=>{let m={date:$('measureDate').value||dateISO()};[['chest','mChest'],['waist','mWaist'],['arm','mArm'],['thigh','mThigh'],['calf','mCalf']].forEach(([k,id])=>{let v=parseFloat($(id).value);if(v)m[k]=v});if(Object.keys(m).length===1){alert('Preencha pelo menos uma medida.');return}data.measures.unshift(m);data.measures.sort((a,b)=>b.date.localeCompare(a.date));save();document.querySelectorAll('.measure').forEach(x=>x.value='');renderMeasures();renderProgress();alert('Medidas salvas!')};
+function renderMeasures(){$('measureHistory').innerHTML=data.measures.length?data.measures.slice(0,8).map(m=>`<div class="log"><b>${new Date(m.date+'T12:00:00').toLocaleDateString('pt-BR')}</b><div class="notice">${[['Peito','chest'],['Cintura','waist'],['Braço','arm'],['Coxa','thigh'],['Panturrilha','calf']].filter(([n,k])=>m[k]).map(([n,k])=>n+': '+m[k]+' cm').join(' • ')}</div></div>`).join(''):'Nenhuma medida registrada.'}
+function renderProgress(){drawChart($('weightChart'),data.weights.slice().reverse().map(x=>({v:x.value,label:x.date.slice(5,10)})),'kg');if(data.weights.length>1){let diff=data.weights[0].value-data.weights[data.weights.length-1].value;$('weightTrend').textContent=(diff>0?'Aumento de ':diff<0?'Redução de ':'Sem alteração de ')+Math.abs(diff).toFixed(1)+' kg no período registrado.'}
+ let best={};Object.entries(data.sets).forEach(([k,v])=>{if(v.load!==''&&v.load!=null){let p=k.split('_'),name=plan[+p[0]].ex[+p[1]][0],n=parseFloat(v.load);if(!best[name]||n>best[name])best[name]=n}});$('bestLoads').innerHTML=Object.keys(best).length?Object.entries(best).map(([n,v])=>`<div class="log">${n}: <b class="gold">${v} kg</b></div>`).join(''):'Registre cargas nos exercícios para acompanhar sua evolução.';$('measureTrend').innerHTML=data.measures.length?data.measures.slice(0,5).map(m=>`${new Date(m.date+'T12:00:00').toLocaleDateString('pt-BR')}: ${m.waist?'Cintura '+m.waist+' cm':''} ${m.thigh?'• Coxa '+m.thigh+' cm':''}`).join('<br>'):'Nenhuma medida registrada.'}
+function renderHistory(){$('totalWorkouts').textContent=data.logs.length;$('totalSets').textContent=data.logs.reduce((a,x)=>a+x.done,0);$('activeDays').textContent=new Set(data.logs.map(x=>x.date.slice(0,10))).size;$('historyList').innerHTML=data.logs.length?data.logs.map(x=>`<div class="log"><div class="row"><b>${x.day}</b><span class="badge">${x.done}/${x.total} séries</span></div><div class="tiny">${new Date(x.date).toLocaleString('pt-BR')}</div></div>`).join(''):'<p class="notice">Seus treinos finalizados aparecerão aqui.</p>'}
+document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>showScreen(b.dataset.screen));
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-treino-elvis.json';a.click();URL.revokeObjectURL(a.href)};
+$('importButton').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;let d=JSON.parse(await f.text());if(!d.sets||!d.logs||!d.weights)throw Error();data={...{sets:{},logs:[],weights:[],measures:[]},...d};save();renderWorkout();renderDashboard();renderHistory();renderProgress();renderMeasures();alert('Backup importado!')}catch{alert('Arquivo de backup inválido.')}};
+$('resetData').onclick=()=>{if(confirm('Apagar todos os registros deste aparelho?')){data={sets:{},logs:[],weights:[],measures:[]};save();renderWorkout();renderDashboard();renderHistory();renderProgress();renderMeasures()}};
+$('dateLabel').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});$('weightDate').value=dateISO();$('measureDate').value=dateISO();
+let today=(new Date().getDay()+6)%7;day=today<5?today:0;renderWorkout();renderDashboard();renderHistory();renderProgress();renderMeasures();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>
